@@ -1,0 +1,23 @@
+{
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "sid=$(jq -r '.session_id // \"default\"'); pf=\"/tmp/claude-caffeinate-$sid.pid\"; [ -f \"$pf\" ] && kill \"$(cat \"$pf\")\" 2>/dev/null; nohup caffeinate -dimsu >/dev/null 2>&1 & echo $! > \"$pf\"",
+          "statusMessage": "Keeping Mac awake"
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "sid=$(jq -r '.session_id // \"default\"'); pf=\"/tmp/claude-caffeinate-$sid.pid\"; [ -f \"$pf\" ] && kill \"$(cat \"$pf\")\" 2>/dev/null; rm -f \"$pf\""
+        }
+      ]
+    }
+  ]
+}
